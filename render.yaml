@@ -6,3 +6,6 @@ services:
     buildCommand: pip install --no-cache-dir fastapi==0.115.6 uvicorn==0.34.0
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
