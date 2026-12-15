@@ -3,6 +3,17 @@ services:
     name: universal-analysis-engine
     runtime: python
     plan: free
-    buildCommand: pip install --no-cache-dir -r requirements-all.txt
+    buildCommand: apt-get update && apt-get install -y python3-graph-tool && pip install --no-cache-dir -r requirements-all.txt && python verify_all.py && pytest -q
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.15
+      - key: PYTHONPATH
+        value: /usr/lib/python3/dist-packages
+      - key: MPLBACKEND
+        value: Agg
+      - key: USE_TF
+        value: "0"
+      - key: MPLCONFIGDIR
+        value: /tmp/matplotlib

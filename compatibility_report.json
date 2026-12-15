@@ -1,16 +1,37 @@
 {
   "python": "3.11",
-  "status": "planned_not_runtime_verified",
+  "status": "local_verification_completed; Render deployment pending",
+  "resolved_numeric_stack": {
+    "numpy": "2.1.3",
+    "reason": "The initial NumPy 1.x constraint produced a compiled ABI failure in the current Matplotlib stack. Current TensorFlow/Matplotlib wheels and all local smoke checks pass with NumPy 2.1.3."
+  },
+  "local_test_result": {
+    "passed": 68,
+    "failed": 1,
+    "failed_library": "graph-tool",
+    "reason": "pip install graph-tool returned 'No matching distribution found' on Windows. It is a compiled Debian system package; the Render native Python build is configured to attempt apt installation, but that cloud build is not yet verified."
+  },
+  "local_environment": {
+    "platform": "Windows 10 x64",
+    "python": "3.11.5",
+    "pip_check": "passed: no broken requirements",
+    "environment_size_bytes": 5071766518,
+    "environment_size_gib": 4.72
+  },
+  "api_tests": {
+    "passed": 4,
+    "cases": ["health", "69-library catalog/status", "system info", "Swagger/OpenAPI"]
+  },
   "groups": {
     "core": ["numeric, dataframe, statistical, networkx, matplotlib and API foundations"],
     "optional": ["statistics, graph, visualization, NLP, document, notebook and development tools"],
-    "media": ["image/audio/video; requires ffmpeg and native shared libraries"],
+    "media": ["image/audio/video; Render includes ffmpeg; additional shared libraries may be needed"],
     "ai": ["CPU-only PyTorch plus Transformers, TensorFlow/Keras and tree models"]
   },
-  "known_constraints": [
-    "graph-tool is a compiled system library with no compatible general PyPI distribution. A Debian host can provide python3-graph-tool through apt, but Render's native Python build command does not provide root/apt access; this is a documented host limitation, not a dropped library.",
-    "TensorFlow, PyTorch, sentence-transformers and Ray substantially increase image size and cold-start time.",
-    "The combined resolver result and native imports must be validated on Linux by verify_all.py; a requirements declaration alone is not evidence of installation.",
-    "No package has been silently removed; graph-tool remains in the catalog and is explicitly marked as a system-install requirement."
+  "hosting_constraints": [
+    "Render free service is Python-native and configured with the full installation, but its 512 MB RAM and build/storage limits may prevent deploying the measured 4.72 GiB environment.",
+    "Render free web service sleeps after 15 minutes idle and uses ephemeral local storage; code is retained in Git.",
+    "Hugging Face repository is a static file mirror only; its account UI marks compute-backed Space options paid/unavailable.",
+    "No library was removed from the requested catalog. graph-tool remains documented as an OS-level installation."
   ]
 }
