@@ -3,7 +3,7 @@ services:
     name: universal-analysis-engine
     runtime: python
     plan: free
-    buildCommand: pip install --no-cache-dir --upgrade pip setuptools wheel networkx && SETUPTOOLS_USE_DISTUTILS=stdlib pip install --no-cache-dir --no-build-isolation --no-deps python-louvain==0.16 && pip install --no-cache-dir -r requirements-all.txt && python verify_all.py && pytest -q
+    buildCommand: pip install --no-cache-dir --upgrade setuptools wheel networkx && pip install --no-cache-dir --use-pep517 --no-deps python-louvain==0.16 && pip install --no-cache-dir -r requirements-all.txt && python verify_all.py && pytest -q
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
