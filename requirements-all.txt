@@ -1,0 +1,5 @@
+# Install the full requested set in groups to keep resolver logs diagnosable.
+# Build: core -> optional -> media -> ai. The graph-tool system package is installed by Dockerfile.
+-r requirements-optional.txt
+-r requirements-media.txt
+-r requirements-ai.txt

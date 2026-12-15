@@ -1,0 +1,16 @@
+{
+  "python": "3.11",
+  "status": "planned_not_runtime_verified",
+  "groups": {
+    "core": ["numeric, dataframe, statistical, networkx, matplotlib and API foundations"],
+    "optional": ["statistics, graph, visualization, NLP, document, notebook and development tools"],
+    "media": ["image/audio/video; requires ffmpeg and native shared libraries"],
+    "ai": ["CPU-only PyTorch plus Transformers, TensorFlow/Keras and tree models"]
+  },
+  "known_constraints": [
+    "graph-tool is a compiled system library and is not installed from PyPI by this pip requirements set; Docker must provide a compatible OS package or a dedicated conda environment.",
+    "TensorFlow, PyTorch, sentence-transformers and Ray substantially increase image size and cold-start time.",
+    "The combined resolver result and native imports must be validated on Linux by verify_all.py; a requirements declaration alone is not evidence of installation.",
+    "No package has been silently removed; graph-tool remains in the catalog and is explicitly marked as a system-install requirement."
+  ]
+}

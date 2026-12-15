@@ -1,0 +1,8 @@
+{
+  "state": "not_run",
+  "note": "Run python verify_all.py after installing the environment to record actual imports and smoke checks.",
+  "total_requested": 69,
+  "passed": 0,
+  "failed": 0,
+  "libraries": []
+}
