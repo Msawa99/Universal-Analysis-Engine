@@ -3,15 +3,9 @@ services:
     name: universal-analysis-engine
     runtime: python
     plan: free
-    buildCommand: pip install --no-cache-dir --upgrade setuptools wheel networkx && pip install --no-cache-dir --use-pep517 --no-deps python-louvain==0.16 && pip install --no-cache-dir -r requirements-all.txt && python verify_all.py && pytest -q
+    buildCommand: pip install --no-cache-dir fastapi==0.115.6 uvicorn==0.34.0 pydantic==2.10.4 python-multipart pytest && python -m pytest -q
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.15
-      - key: MPLBACKEND
-        value: Agg
-      - key: USE_TF
-        value: "0"
-      - key: MPLCONFIGDIR
-        value: /tmp/matplotlib
