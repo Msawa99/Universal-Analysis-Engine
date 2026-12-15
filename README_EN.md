@@ -23,17 +23,8 @@ uvicorn app:app --host 0.0.0.0 --port 7860
 
 Endpoints: `/health`, `/libraries`, `/libraries/status`, `/system/info`; Swagger UI: `/docs`.
 
-## Docker
+## Free deployment
 
-```bash
-docker build -t universal-analysis-engine .
-docker run --rm -p 7860:7860 universal-analysis-engine
-```
+`render.yaml` configures Render's free Python Web Service with Uvicorn and FastAPI, without Docker. Connect the GitHub repository to Render and create a Blueprint. Render free web services spin down after 15 minutes idle and have ephemeral filesystems; Git preserves the code. The current Hugging Face Space is a static file mirror and does not run FastAPI.
 
-The complete image may exceed free build/storage limits; no successful image build is claimed until the command is actually run. Git preserves source and configuration, while the container filesystem is ephemeral.
-
-## Hosting and rebuild
-
-Create a Docker Space on Hugging Face or a Render Web Service connected to the Git repository. Public deployment requires access to the account and authorization. Free Spaces can sleep and use ephemeral disk; Render free web services sleep after 15 minutes idle and lose local disk changes on restart/redeploy. Keep important files in Git. This repository does not claim an active deployment or 24/7 uptime.
-
-Clone the repository and repeat the install steps or build the Docker image. `verify_all.py` writes per-library import and smoke-check results to `installation_report.json`.
+Clone the repository and repeat the install steps or connect it to Render using `render.yaml`. `verify_all.py` writes per-library import and smoke-check results to `installation_report.json`.

@@ -1,5 +1,7 @@
 # Install the full requested set in groups to keep resolver logs diagnosable.
-# Build: core -> optional -> media -> ai. The graph-tool system package is installed by Dockerfile.
+# Build: core -> optional -> media -> ai.
+# graph-tool is kept in the catalog but requires an OS package (python3-graph-tool);
+# native Python services without root/apt access cannot add it through pip.
 -r requirements-optional.txt
 -r requirements-media.txt
 -r requirements-ai.txt

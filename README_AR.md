@@ -24,19 +24,10 @@ uvicorn app:app --host 0.0.0.0 --port 7860
 
 المسارات: `/health`، `/libraries`، `/libraries/status`، `/system/info`، وتوثيق Swagger على `/docs`.
 
-## Docker
+## النشر المجاني
 
-```bash
-docker build -t universal-analysis-engine .
-docker run --rm -p 7860:7860 universal-analysis-engine
-```
-
-صورة Docker الكاملة قد تتجاوز قيود التخزين والبناء على الاستضافة المجانية، ولم يُفترض نجاح بنائها قبل تشغيل الأمر فعلياً. ملفات Git تبقى محفوظة في المستودع؛ مساحة الحاوية نفسها مؤقتة.
-
-## النشر
-
-أنشئ Docker Space على Hugging Face أو Web Service على Render واربطه بمستودع Git. النشر العام يتطلب صلاحية الحساب وربطه. Spaces المجانية قد تنام بعد الخمول وقرصها مؤقت، وRender المجاني ينام بعد 15 دقيقة من الخمول ويفقد ملفات القرص المحلية عند restart/redeploy. استخدم مستودع Git لحفظ الكود. لا توجد هنا ادعاءات بأن الخدمة منشورة أو تعمل 24/7.
+ملف `render.yaml` يعرّف خدمة Render بخطة مجانية وتشغيل Python مباشر باستخدام Uvicorn وFastAPI. اربط مستودع GitHub بـ Render ثم اختر Blueprint من هذا المستودع. Render المجاني يوقف الخدمة بعد 15 دقيقة من الخمول، ويستخدم قرصًا مؤقتًا؛ الكود يبقى محفوظًا في Git. أما Hugging Face Space الحالي فهو نسخة ملفات ثابتة ولا يشغّل FastAPI.
 
 ## إعادة البناء
 
-استنسخ المستودع، ثم نفّذ خطوات البيئة أو `docker build`. راجع `installation_report.json` بعد تشغيل `verify_all.py`؛ التقرير يُكتب بنتيجة كل استيراد واختبار أساسي.
+استنسخ المستودع، ثم نفّذ خطوات البيئة أو اربطه بخدمة Render عبر `render.yaml`. راجع `installation_report.json` بعد تشغيل `verify_all.py`؛ التقرير يُكتب بنتيجة كل استيراد واختبار أساسي.

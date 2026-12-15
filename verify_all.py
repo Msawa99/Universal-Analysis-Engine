@@ -46,7 +46,7 @@ def main() -> int:
         rows.append(row)
         print(f"{row['status']:6} {item['name']}: {row['version'] or row['error']}", flush=True)
     passed = sum(x["status"] == "passed" for x in rows)
-    report = {"python": platform.python_version(), "total": len(rows), "passed": passed,
+    report = {"state": "completed", "python": platform.python_version(), "total": len(rows), "passed": passed,
               "failed": len(rows)-passed, "libraries": rows}
     REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return 0 if passed == len(rows) else 1
